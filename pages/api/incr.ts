@@ -6,6 +6,9 @@ export const config = {
   runtime: 'edge',
 };
 
+const RATE_LIMIT = 10;
+const RATE_WINDOW_SECONDS = 60;
+
 export default async function incr(req: NextRequest): Promise<NextResponse> {
   if (req.method !== 'POST') {
     return new NextResponse('use POST', { status: 405 });
@@ -23,6 +26,17 @@ export default async function incr(req: NextRequest): Promise<NextResponse> {
     return new NextResponse('Slug not found', { status: 400 });
   }
   const ip = req.ip;
+
+  if (ip) {
+    const rateLimitKey = ['rate', ip].join(':');
+    const requests = await redis.incr(rateLimitKey);
+    if (requests === 1) {
+      await redis.expire(rateLimitKey, RATE_WINDOW_SECONDS);
+    }
+    if (requests > RATE_LIMIT) {
+      return new NextResponse('Too many requests', { status: 429 });
+    }
+  }
   if (ip) {
     // Hash the IP in order to not store it directly in your db.
     const buf = await crypto.subtle.digest(
