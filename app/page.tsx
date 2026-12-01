@@ -25,8 +25,53 @@ export default function Home() {
       .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')),
   ].slice(0, 8) as typeof published;
 
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://k.solovewi.cz/#person",
+    "name": "Katy Solovewicz",
+    "url": "https://k.solovewi.cz/",
+    "jobTitle": "Technical Lead, Frontend & A/B Test Development",
+    "description": "Technical lead for analytics and experimentation at a conversion optimization agency. I set up GA4 and Tag Manager tracking, build A/B tests on Shopify and other e-commerce sites, and build web apps in React and TypeScript.",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "The Good",
+      "url": "https://thegood.com/"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Portland",
+      "addressRegion": "OR",
+      "addressCountry": "US"
+    },
+    "knowsAbout": [
+      "A/B testing",
+      "Conversion rate optimization",
+      "Google Analytics 4",
+      "Google Tag Manager",
+      "BigQuery",
+      "Shopify",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Front-end development"
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Goshen College" },
+      { "@type": "EducationalOrganization", "name": "Epicodus" }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/kwicz",
+      "https://github.com/kwicz"
+    ]
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
       <section style={{ paddingBlock: '40px 64px' }}>
         <div className="container">
           <Hero
