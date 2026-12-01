@@ -52,8 +52,29 @@ export default async function PostPage({ params }: Props) {
     ? sameCat.slice(0, 4)
     : [...sameCat, ...allProjects.filter(p => p.slug !== slug && p.published !== false && p.category !== project.category)].slice(0, 4);
 
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": project.title,
+    "description": project.description,
+    "url": `https://k.solovewi.cz/projects/${project.slug}`,
+    ...(project.date && { "dateCreated": project.date }),
+    ...(project.url && { "sameAs": project.url }),
+    ...(project.image && { "image": `https://k.solovewi.cz${project.image}` }),
+    ...(project.tags && { "keywords": project.tags.join(", ") }),
+    "author": {
+      "@type": "Person",
+      "@id": "https://k.solovewi.cz/#person",
+      "name": "Katy Solovewicz",
+    },
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+      />
       <Header project={project} />
       <ReportView slug={project.slug} />
 

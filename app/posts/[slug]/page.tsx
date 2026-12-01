@@ -35,8 +35,31 @@ export default async function PostPage({ params }: Props) {
   const views =
     (await redis.get<number>(['pageviews', 'posts', slug].join(':'))) ?? 0;
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": post.title,
+    "description": post.description,
+    "url": `https://k.solovewi.cz/posts/${post.slug}`,
+    ...(post.date && { "datePublished": post.date }),
+    "author": {
+      "@type": "Person",
+      "@id": "https://k.solovewi.cz/#person",
+      "name": "Katy Solovewicz",
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Katy Solovewicz",
+      "url": "https://k.solovewi.cz/",
+    },
+  };
+
   return (
     <div style={{ paddingBottom: 80 }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Header post={post} views={views} />
       <ReportView slug={post.slug} />
 
