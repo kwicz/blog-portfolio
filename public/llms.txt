@@ -1,0 +1,32 @@
+# Katy Solovewicz
+
+> Technical lead for frontend and A/B test development at a conversion optimization agency. Based in Portland, OR.
+
+Katy Solovewicz is a full-stack ecommerce developer specializing in conversion rate optimization (CRO), A/B testing, and analytics engineering. She is the Technical Lead of A/B Testing at The Good, a CRO agency, and Lead Developer at Clipses.ai.
+
+She has shipped 100+ A/B tests for real ecommerce brands and builds the tooling to run them. Her work spans experiment design, frontend implementation, analytics instrumentation, and business automation.
+
+## Expertise
+
+- A/B testing and experimentation (Shopify, BigQuery, Convert.com)
+- Conversion rate optimization (CRO)
+- Google Analytics 4 and Google Tag Manager setup and auditing
+- Frontend development: React, TypeScript, Next.js, Node.js
+- Ecommerce platforms: Shopify and headless commerce
+- Business automations and workflow tooling
+
+## Education
+
+- Goshen College
+- Epicodus (software development)
+
+## Links
+
+- Site: https://k.solovewi.cz/
+- Projects: https://k.solovewi.cz/projects
+- LinkedIn: https://www.linkedin.com/in/kwicz
+- GitHub: https://github.com/kwicz
+
+## Work
+
+Portfolio at https://k.solovewi.cz/projects includes ecommerce builds, CRO tooling, analytics audits, and side projects. Posts at https://k.solovewi.cz/posts cover technical topics related to CRO, frontend development, and experimentation.
