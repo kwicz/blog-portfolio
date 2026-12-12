@@ -1,8 +1,10 @@
 import '../global.css';
 import localFont from 'next/font/local';
 import { Metadata } from 'next';
+import { Suspense } from 'react';
 import GoogleAnalytics from './components/analytics';
 import { StoreShell } from './components/store-shell';
+import { AmplitudeProvider } from './components/amplitude-provider';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://k.solovewi.cz'),
@@ -74,6 +76,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleAnalytics />
       </head>
       <body>
+        <Suspense>
+          <AmplitudeProvider />
+        </Suspense>
         <StoreShell>{children}</StoreShell>
       </body>
     </html>

@@ -9,6 +9,8 @@
     "fmt": "pnpm rome check . --apply-unsafe && pnpm rome format . --write"
   },
   "dependencies": {
+    "@amplitude/analytics-browser": "^2.54.0",
+    "@fingerprintjs/fingerprintjs": "^5.3.0",
     "@next/mdx": "^13.5.4",
     "@upstash/redis": "^1.23.3",
     "contentlayer": "^0.3.4",
