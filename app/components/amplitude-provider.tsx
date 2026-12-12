@@ -40,10 +40,11 @@ export function AmplitudeProvider() {
 
   useEffect(() => {
     if (!API_KEY) return;
+    const search = searchParams?.toString() ?? '';
     amplitude.track('Page Viewed', {
       path: pathname,
-      search: searchParams.toString(),
-      url: pathname + (searchParams.toString() ? `?${searchParams.toString()}` : ''),
+      search,
+      url: pathname + (search ? `?${search}` : ''),
     });
   }, [pathname, searchParams]);
 
