@@ -13,6 +13,9 @@ async function init() {
   if (initialized || !API_KEY) return;
   initialized = true;
 
+  const { sessionReplayPlugin } = await import('@amplitude/plugin-session-replay-browser');
+  amplitude.add(sessionReplayPlugin({ sampleRate: 1 }));
+
   amplitude.init(API_KEY, {
     autocapture: {
       sessions: true,
